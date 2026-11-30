@@ -1,79 +1,77 @@
-# XOLREX — Product Vision & Initial Milestones
+# ZORET — Product Vision
 
-## 1. Company and product
+## 1. Product thesis
 
-XOLREX is an AI-powered global financial market intelligence platform. It connects fragmented market information, analyzes behaviour across asset classes, and delivers clear, actionable, evidence-backed intelligence.
+ZORET is an AI-powered financial market intelligence platform. It aims to connect fragmented market information and turn it into clear, evidence-backed research for traders, investors and analysts.
 
-The product serves traders, investors, analysts, and—over time—financial institutions. It is not crypto-only, not a DEX, and not a chatbot-first product.
+The product is intended to be broader than a crypto dashboard or chatbot. Market data, research workflows and AI interpretation should work together across supported asset classes.
 
-## 2. Experience principles
+## 2. User value
 
-- The home screen opens on a useful global market intelligence dashboard.
-- Market data, news, and AI analysis are connected throughout the product.
-- AI research/chat is a dedicated workspace and an entry point available from the wider application, not a replacement for the dashboard.
-- Every insight should show its supporting evidence, source, and timestamp where available.
-- The interface must distinguish live, delayed, historical, demo, and unavailable data.
-- Mobile navigation should make the core market areas easy to reach; desktop should provide an efficient persistent navigation structure.
+A user should be able to investigate a market question, inspect the underlying data, understand the relevant context and receive an explanation that distinguishes verified facts from interpretation and uncertainty.
+
+The product should save research time without pretending that incomplete data is complete or that an AI forecast is certain.
 
 ## 3. Product areas
 
-### Global intelligence dashboard
-Cross-market snapshot, major movers, unusual activity, key derivatives signals, on-chain activity, latest financial news, watchlists, and evidence-backed AI briefings.
+- **Global market overview:** Market conditions, movers, unusual activity, events and concise briefings.
+- **Crypto:** Spot markets, price performance, volume, volatility and market structure.
+- **DEX and on-chain intelligence:** Token/pool discovery, liquidity, trading activity and wallet-flow signals where supported by reliable sources.
+- **Perpetuals and derivatives:** Open interest, funding, liquidations and positioning, subject to provider access.
+- **Equities and real-world assets:** Companies, sectors and tokenized assets when suitable data access is available.
+- **Forex and macro:** Currency markets, relative strength, volatility, central-bank decisions and economic events.
+- **AI research workspace:** Natural-language research, sourced explanations, comparisons, summaries, alerts and reports.
 
-### Crypto
-Spot-market overview, asset pages, volume, volatility, price performance, and market structure.
+## 4. Experience principles
 
-### DEX & on-chain intelligence
-DEX activity, liquidity, token discovery, wallet flows, large transactions, and smart-money research where reliable data is available.
+- Keep the existing ZORET brand and product experience; improve functionality without unnecessary redesign.
+- AI is available as a research workspace and throughout relevant market workflows.
+- Every time-sensitive market claim should identify its source and timestamp where possible.
+- Label live, delayed, historical, sample/demo and unavailable data distinctly.
+- Make core workflows usable on mobile and desktop.
+- Never fabricate prices, news, volume, liquidity, wallet activity or research evidence.
 
-### Perpetuals & derivatives
-Open interest, funding rates, liquidations, leverage, long/short positioning, and derivatives-market changes.
+## 5. Data and AI architecture requirements
 
-### Stocks & real-world assets
-Equities, company and sector analysis, market activity, and intelligence on tokenized real-world assets.
+1. Use server-side provider adapters; do not expose provider credentials in the browser.
+2. Normalize instruments, venues, symbols, currencies, market timestamps and retrieval timestamps.
+3. Retain provider attribution and freshness metadata through the AI retrieval path.
+4. Add caching with explicit freshness rules, request timeouts, bounded retries and rate-limit handling.
+5. Detect stale, missing, inconsistent and unavailable data.
+6. Give the AI explicit retrieval tools and require retrieval before it makes current-market claims.
+7. Separate retrieved facts, derived calculations and model interpretation.
+8. Return a clear limitation when evidence is absent or stale; never fill gaps with invented data.
+9. Log provider health and AI tool outcomes without logging secrets or unnecessary personal data.
 
-### Forex
-Major and minor currency pairs, currency strength, volatility, central-bank decisions, and macroeconomic events.
+## 6. Initial delivery sequence
 
-### AI intelligence workspace
-Natural-language research across all product areas; market explanations; cross-asset analysis; sourced summaries; alerts and reports. AI output must be grounded in retrieved data and clearly communicate uncertainty.
+### Milestone A — Foundation
+Confirm the application source, framework, deployment, database, authentication, environment configuration and test commands. Establish maintainable provider interfaces and basic quality checks.
 
-## 4. First milestone: credible product foundation
+### Milestone B — Live crypto and DEX data
+Prioritize supported spot and DEX markets. Integrate providers only after confirming endpoint availability, terms, rate limits and appropriate use. Validate quotes, pool data, timestamps and stale-data behavior.
 
-1. Establish the application architecture, coding conventions, and environment configuration.
-2. Build responsive navigation and routes for the dashboard and all six market/intelligence areas.
-3. Implement the dashboard layout with clearly labelled sample data where live feeds are not yet integrated.
-4. Build reusable market cards, data tables, charts, news items, source/timestamp labels, and empty/error/loading states.
-5. Establish typed data-provider interfaces so verified providers can be connected without rewriting the UI.
-6. Add an AI intelligence interface only when it can clearly distinguish sourced results from unsupported responses.
-7. Add basic tests, linting, documentation, and a deployment-ready build.
+### Milestone C — Grounded AI
+Connect server-side market tools to the existing conversational interface. Test that current questions trigger retrieval, source/time context is preserved, and missing data is disclosed.
 
-## 5. Data integrity requirements
+### Milestone D — Research workflows
+Add useful watchlists, alerts, scheduled briefings, comparisons and shareable reports based on validated data.
 
-- Never fabricate current prices, market movements, news, liquidations, wallet activity, or AI findings.
-- Sample data must be explicitly marked as demo/sample.
-- Preserve provider, retrieval time, market timestamp, currency, and delay information where supplied.
-- Handle missing, stale, conflicting, and unavailable data explicitly.
-- Do not provide personalized financial advice or imply certainty about market outcomes.
+### Milestone E — Cross-asset expansion
+Add derivatives, equities, forex and macro data in separate increments. Each domain requires a provider, licensing/usage review, normalized schema and tests before it is presented as supported.
 
-## 6. Non-goals for the first milestone
+## 7. Non-goals and guardrails
 
-- No fake live integrations or hard-coded claims presented as real-time data.
-- No unsupported automated trading or custody functionality.
-- No attempt to build every advanced analytics feature before the core data foundation works.
-- No chatbot-only homepage.
+- No fabricated real-time integrations or simulated values presented as live.
+- No custody, wallet signing or automated trading claims.
+- No financial outcome guarantees or claims of certain predictions.
+- No claim that every asset class is supported before its data path is verified.
+- No production-readiness claim based only on a successful preview or a successful build.
 
-## 7. Architecture decision checklist
+## 8. Definition of a credible first release
 
-Before substantial implementation, document:
-- Frontend framework and routing.
-- Backend/API approach.
-- Database and cache requirements.
-- Authentication and authorization.
-- Market-data/news provider choices, coverage, licensing, rate limits, and costs.
-- AI model and retrieval/evidence strategy.
-- Hosting, observability, testing, and security controls.
+A user can open ZORET, navigate the implemented product areas, inspect provider-backed market information with clear source and freshness labels, and ask the AI questions that are answered using retrieved evidence. The experience handles loading, errors, stale data and provider outages honestly on mobile and desktop.
 
-## 8. Definition of a successful first milestone
+## 9. Current repository limitation
 
-A user can open XOLREX, understand the broad market picture, navigate each product area, inspect clearly labelled sample or verified data, and open the AI intelligence workspace. The application behaves reliably on mobile and desktop, and no demo information is misrepresented as live.
+As of 30 November 2026, this GitHub repository contains product documentation and does not yet contain the ZORET application source. The source must be synchronized from the existing Lovable project before code-level architecture, tests or implementation claims can be verified.
